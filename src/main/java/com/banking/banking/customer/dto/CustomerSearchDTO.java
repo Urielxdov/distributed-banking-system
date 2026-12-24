@@ -1,4 +1,4 @@
-package com.banking.banking.account.dto;
+package com.banking.banking.customer.dto;
 
 import java.util.UUID;
 

@@ -1,4 +1,4 @@
-package com.banking.banking.account.entity;
+package com.banking.banking.customer.entity;
 
 public enum StatusCustomer {
     ACTIVE,

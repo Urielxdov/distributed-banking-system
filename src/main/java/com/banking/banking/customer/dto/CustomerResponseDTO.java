@@ -1,7 +1,7 @@
-package com.banking.banking.account.dto;
+package com.banking.banking.customer.dto;
 
-import com.banking.banking.account.entity.Customer;
-import com.banking.banking.account.entity.StatusCustomer;
+import com.banking.banking.customer.entity.Customer;
+import com.banking.banking.customer.entity.StatusCustomer;
 
 import java.time.LocalDate;
 import java.util.UUID;

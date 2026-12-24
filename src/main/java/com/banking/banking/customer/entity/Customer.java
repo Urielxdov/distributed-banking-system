@@ -1,6 +1,6 @@
-package com.banking.banking.account.entity;
+package com.banking.banking.customer.entity;
 
-import com.banking.banking.account.domain.CustomerRules;
+import com.banking.banking.customer.domain.CustomerRules;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

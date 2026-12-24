@@ -1,10 +1,10 @@
-package com.banking.banking.account.entity;
+package com.banking.banking.customer.entity;
 
-import com.banking.banking.account.domain.exception.InvalidCurpException;
-import com.banking.banking.account.domain.exception.InvalidCustomerDataException;
-import com.banking.banking.account.domain.exception.InvalidEmailException;
-import com.banking.banking.account.domain.exception.InvalidPhoneException;
-import com.banking.banking.account.domain.exception.InvalidRfcException;
+import com.banking.banking.customer.domain.exception.InvalidCurpException;
+import com.banking.banking.customer.domain.exception.InvalidCustomerDataException;
+import com.banking.banking.customer.domain.exception.InvalidEmailException;
+import com.banking.banking.customer.domain.exception.InvalidPhoneException;
+import com.banking.banking.customer.domain.exception.InvalidRfcException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullSource;

@@ -1,4 +1,4 @@
-package com.banking.banking.account.domain.exception;
+package com.banking.banking.customer.domain.exception;
 
 /** Error base de las reglas de dominio del cliente. */
 public abstract class InvalidCustomerDataException extends RuntimeException {

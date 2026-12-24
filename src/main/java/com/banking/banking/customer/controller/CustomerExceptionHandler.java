@@ -1,7 +1,8 @@
-package com.banking.banking.account.controller;
+package com.banking.banking.customer.controller;
 
-import com.banking.banking.account.domain.exception.DuplicateCustomerException;
-import com.banking.banking.account.domain.exception.InvalidCustomerDataException;
+import com.banking.banking.customer.domain.exception.CustomerNotFoundException;
+import com.banking.banking.customer.domain.exception.DuplicateCustomerException;
+import com.banking.banking.customer.domain.exception.InvalidCustomerDataException;
 import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -20,6 +21,11 @@ public class CustomerExceptionHandler {
     @ExceptionHandler
     public ProblemDetail handleDuplicate(DuplicateCustomerException error) {
         return problem(HttpStatus.CONFLICT, error.getMessage(), error.getField());
+    }
+
+    @ExceptionHandler
+    public ProblemDetail handleNotFound(CustomerNotFoundException error) {
+        return problem(HttpStatus.NOT_FOUND, error.getMessage(), "id");
     }
 
     /** Rechazos de la base: altas simultáneas repetidas o textos más largos que la columna. */

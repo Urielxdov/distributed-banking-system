@@ -1,4 +1,4 @@
-package com.banking.banking.account.domain.exception;
+package com.banking.banking.customer.domain.exception;
 
 public class InvalidPhoneException extends InvalidCustomerDataException {
 
