@@ -4,6 +4,7 @@ import com.banking.banking.customer.dto.CreateCustomerDTO;
 import com.banking.banking.customer.dto.CustomerResponseDTO;
 import com.banking.banking.customer.dto.CustomerSearchDTO;
 import com.banking.banking.customer.dto.UpdateCustomerDTO;
+import com.banking.banking.customer.service.CreateCustomerService;
 import com.banking.banking.customer.service.CustomerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -27,11 +28,12 @@ import java.util.UUID;
 public class CustomerController {
 
     private final CustomerService customerService;
+    private final CreateCustomerService createCustomerService;
 
     @PostMapping("/create")
     @ResponseStatus(HttpStatus.CREATED)
     public CustomerResponseDTO create(@RequestBody CreateCustomerDTO request) {
-        return customerService.create(request);
+        return createCustomerService.execute(request);
     }
 
     @PatchMapping("/{id}")

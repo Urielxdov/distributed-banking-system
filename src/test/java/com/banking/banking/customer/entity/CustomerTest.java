@@ -24,8 +24,7 @@ class CustomerTest {
 
     private static Customer create(String email, String phone, String curp, String rfc) {
         return new Customer("Ana", "Prueba", LocalDate.of(1956, 4, 27), email, phone, curp, rfc,
-                "Calle 1", "Xalapa", "Veracruz", "91000", "MX", StatusCustomer.ACTIVE,
-                LocalDate.now(), LocalDate.now());
+                "Calle 1", "Xalapa", "Veracruz", "91000", "MX");
     }
 
     @Test

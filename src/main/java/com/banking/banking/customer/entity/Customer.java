@@ -8,15 +8,18 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
+@Table(name = "customer")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -43,7 +46,7 @@ public class Customer {
     @Column(name = "curp", length = 18, unique = true, comment = "CURP mexicana")
     private String curp;
 
-    @Column(name =  "rfc", length = 13, comment = "RFC")
+    @Column(name =  "rfc", length = 13, unique = true, comment = "RFC")
     private String rfc;
 
     @Column(name = "street", length = 150, comment = "Calle y numero")
@@ -66,10 +69,10 @@ public class Customer {
     private StatusCustomer status;
 
     @Column(name = "created_at", comment = "Fecha de registro")
-    private LocalDate createdAt;
+    private LocalDateTime createdAt;
 
     @Column(name = "updated_at", comment = "Ultima actualizacion")
-    private LocalDate updatedAt;
+    private LocalDateTime updatedAt;
 
     public Customer(
             String firstName,
@@ -83,11 +86,7 @@ public class Customer {
             String city,
             String state,
             String postalCode,
-            String country,
-            StatusCustomer status,
-            LocalDate createdAt,
-            LocalDate updatedAt
-    ) {
+            String country) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.birthDate = birthDate;
@@ -100,9 +99,9 @@ public class Customer {
         this.state = state;
         this.postalCode = postalCode;
         this.country = country;
-        this.status = status;
-        this.createdAt = createdAt;
-        this.updatedAt = updatedAt;
+        this.status = StatusCustomer.ACTIVE;
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = createdAt;
     }
 
     public void setEmail(String email) {

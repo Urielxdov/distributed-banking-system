@@ -2,10 +2,11 @@ package com.banking.banking.customer.service;
 
 import com.banking.banking.customer.domain.CustomerRules;
 import com.banking.banking.customer.domain.exception.CustomerNotFoundException;
-import com.banking.banking.customer.domain.exception.DuplicateCustomerException;
+import com.banking.banking.customer.domain.exception.DuplicateCurpException;
+import com.banking.banking.customer.domain.exception.DuplicateEmailException;
+import com.banking.banking.customer.domain.exception.DuplicateRfcException;
 import com.banking.banking.customer.domain.exception.EmptyUpdateException;
 import com.banking.banking.customer.domain.exception.InvalidSearchException;
-import com.banking.banking.customer.dto.CreateCustomerDTO;
 import com.banking.banking.customer.dto.CustomerResponseDTO;
 import com.banking.banking.customer.dto.CustomerSearchDTO;
 import com.banking.banking.customer.dto.UpdateCustomerDTO;
@@ -15,7 +16,7 @@ import com.banking.banking.customer.repository.CustomerRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -27,36 +28,6 @@ import java.util.stream.Stream;
 public class CustomerService {
 
     private final CustomerRepository customerRepository;
-
-    @Transactional
-    public CustomerResponseDTO create(CreateCustomerDTO request) {
-        LocalDate today = LocalDate.now();
-        // El constructor valida y normaliza correo, teléfono, CURP y RFC.
-        Customer customer = new Customer(
-                request.firstName(),
-                request.lastName(),
-                request.birthDate(),
-                request.email(),
-                request.phone(),
-                request.curp(),
-                request.rfc(),
-                request.street(),
-                request.city(),
-                request.state(),
-                request.postalCode(),
-                request.country(),
-                request.status() == null ? StatusCustomer.ACTIVE : request.status(),
-                today,
-                today);
-
-        if (customerRepository.existsByEmail(customer.getEmail())) {
-            throw new DuplicateCustomerException("email", "Ya existe un cliente con ese correo");
-        }
-        if (customerRepository.existsByCurp(customer.getCurp())) {
-            throw new DuplicateCustomerException("curp", "Ya existe un cliente con esa CURP");
-        }
-        return CustomerResponseDTO.from(customerRepository.saveAndFlush(customer));
-    }
 
     /**
      * Actualización parcial. Rechaza la petición si no trae ningún dato; los campos null o iguales
@@ -81,10 +52,13 @@ public class CustomerService {
         String rfc = normalized(request.rfc(), CustomerRules::validateRfc);
 
         if (isChange(email, customer.getEmail()) && customerRepository.existsByEmail(email)) {
-            throw new DuplicateCustomerException("email", "Ya existe un cliente con ese correo");
+            throw new DuplicateEmailException();
         }
         if (isChange(curp, customer.getCurp()) && customerRepository.existsByCurp(curp)) {
-            throw new DuplicateCustomerException("curp", "Ya existe un cliente con esa CURP");
+            throw new DuplicateCurpException();
+        }
+        if (isChange(rfc, customer.getRfc()) && customerRepository.existsByRfc(rfc)) {
+            throw new DuplicateRfcException();
         }
 
         boolean changed = false;
@@ -105,7 +79,7 @@ public class CustomerService {
         if (!changed) {
             return CustomerResponseDTO.from(customer);
         }
-        customer.setUpdatedAt(LocalDate.now());
+        customer.setUpdatedAt(LocalDateTime.now());
         return CustomerResponseDTO.from(customerRepository.saveAndFlush(customer));
     }
 
@@ -119,7 +93,7 @@ public class CustomerService {
         if (!change(StatusCustomer.INACTIVE, customer.getStatus(), customer::setStatus)) {
             return CustomerResponseDTO.from(customer);
         }
-        customer.setUpdatedAt(LocalDate.now());
+        customer.setUpdatedAt(LocalDateTime.now());
         return CustomerResponseDTO.from(customerRepository.saveAndFlush(customer));
     }
 
@@ -161,7 +135,7 @@ public class CustomerService {
             return customerRepository.findByCurp(CustomerRules.validateCurp(criteria.curp())).stream().toList();
         }
         if (criteria.rfc() != null) {
-            return customerRepository.findByRfc(CustomerRules.validateRfc(criteria.rfc()));
+            return customerRepository.findByRfc(CustomerRules.validateRfc(criteria.rfc())).stream().toList();
         }
         return customerRepository.findByEmail(CustomerRules.validateEmail(criteria.email())).stream().toList();
     }

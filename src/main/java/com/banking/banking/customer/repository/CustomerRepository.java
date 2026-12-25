@@ -3,7 +3,6 @@ package com.banking.banking.customer.repository;
 import com.banking.banking.customer.entity.Customer;
 import org.springframework.data.repository.Repository;
 
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -17,14 +16,17 @@ public interface CustomerRepository extends Repository<Customer, UUID> {
 
     <S extends Customer> S saveAndFlush(S customer);
 
+    boolean existsById(UUID id);
+
     boolean existsByEmail(String email);
 
     boolean existsByCurp(String curp);
+
+    boolean existsByRfc(String rfc);
 
     Optional<Customer> findByEmail(String email);
 
     Optional<Customer> findByCurp(String curp);
 
-    /** Devuelve una lista porque el RFC no es único en la tabla. */
-    List<Customer> findByRfc(String rfc);
+    Optional<Customer> findByRfc(String rfc);
 }
